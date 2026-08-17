@@ -2,20 +2,20 @@ import type { Metadata } from "next";
 
 export const metadata: Metadata = {
   title: "About Us",
-  description: "Learn about Child Arise Tennessee's mission to support children and families affected by parental incarceration through comprehensive, trauma-informed programs.",
+  description: "Child Arise partners with schools to support students impacted by parental incarceration through student groups, caregiver connection, school collaboration, and coordinated access to essential resources.",
   keywords: [
     "about child arise tennessee",
     "mission",
-    "vision",
+    "access acceptance advocacy",
     "family support organization",
     "nonprofit nashville",
     "parental incarceration support",
-    "trauma-informed care",
-    "family reunification"
+    "school partnership",
+    "student support"
   ],
   openGraph: {
     title: "About Child Arise Tennessee | Supporting Families",
-    description: "Discover our mission to provide hope, healing, and opportunity for children and families affected by parental incarceration.",
+    description: "Child Arise partners with schools to support students impacted by parental incarceration. Access. Acceptance. Advocacy.",
     url: "/about",
     images: [
       {
@@ -28,7 +28,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     title: "About Child Arise Tennessee | Supporting Families",
-    description: "Discover our mission to provide hope, healing, and opportunity for children and families affected by parental incarceration.",
+    description: "Child Arise partners with schools to support students impacted by parental incarceration. Access. Acceptance. Advocacy.",
     images: ["/images/about-twitter.jpg"],
   },
 };

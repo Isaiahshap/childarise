@@ -52,8 +52,8 @@ export default function StaffPage() {
                 <span className="section-label">Learn more</span>
                 <h2 className="mb-4">About Child Arise</h2>
                 <p className="prose-reading-lg max-w-2xl">
-                  Read about our mission, vision, and the values that shape our work across
-                  Tennessee.
+                  Read about our mission, guiding commitments, and the four pillars that
+                  shape our work across Tennessee.
                 </p>
               </div>
               <div className="lg:col-span-5 flex flex-col sm:flex-row lg:flex-col gap-3">

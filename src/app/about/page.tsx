@@ -5,37 +5,28 @@ import { PageHero } from '@/components/ui/PageHero';
 import { FadeInSection } from '@/components/ui/FadeIn';
 import { SafetySection } from '@/components/sections/SafetySection';
 
-const missionFocus = [
-  'Trauma-informed mental health support',
-  'Educational advocacy and tutoring',
-  'Family connection facilitation',
-  'Caregiver empowerment programs',
-];
+const commitments = ['Access', 'Acceptance', 'Advocacy'] as const;
 
-const values = [
+const pillars = [
   {
-    title: 'Compassionate Care',
-    description: 'Every child deserves love, understanding, and support regardless of their circumstances.',
+    title: 'Student Support',
+    description:
+      'Creating trusted spaces where students can build connection, confidence, healthy coping skills, and a sense of belonging.',
   },
   {
-    title: 'Community-Centered',
-    description: 'We believe in the power of community to heal, support, and uplift families in need.',
+    title: 'Caregiver Connection',
+    description:
+      'Building relationships with caregivers and helping families stay connected to support, information, and resources.',
   },
   {
-    title: 'Trauma-Informed',
-    description: 'All our services are designed with deep understanding of trauma and its impact on children.',
+    title: 'School Collaboration',
+    description:
+      'Working alongside school staff to identify needs, strengthen support, and build a more informed community of care around each student.',
   },
   {
-    title: 'Empowerment',
-    description: 'We focus on building resilience, self-esteem, and life skills that last a lifetime.',
-  },
-  {
-    title: 'Excellence',
-    description: 'We maintain the highest standards in our programs, partnerships, and outcomes.',
-  },
-  {
-    title: 'Transparency',
-    description: 'We operate with integrity, accountability, and openness in all our work.',
+    title: 'Family Stabilization & Resource Coordination',
+    description:
+      'Connecting families with practical resources and community partners that can help address barriers and strengthen stability.',
   },
 ];
 
@@ -44,7 +35,7 @@ export default function AboutPage() {
     <article>
       <PageHero
         title="About Child Arise Tennessee"
-        subtitle="Fostering hope, healing, and opportunity for children and families affected by parental incarceration across Tennessee."
+        subtitle="We partner with schools to support students impacted by parental incarceration—and to strengthen the network around each child."
         breadcrumbs={[
           { label: 'Home', href: '/' },
           { label: 'About' },
@@ -73,32 +64,55 @@ export default function AboutPage() {
             <div className="grid grid-cols-1 lg:grid-cols-2 divide-y lg:divide-y-0 lg:divide-x divide-border">
               <div className="p-6 md:p-8 lg:p-10">
                 <span className="section-label">Our Mission</span>
-                <p className="prose-reading-lg mb-6">
-                  To provide comprehensive wraparound support to children and families affected by
-                  parental incarceration—fostering stability, resilience, and opportunity through
-                  targeted services, community engagement, and trauma-informed care.
+                <p className="prose-reading-lg">
+                  Child Arise partners with schools to support students impacted by parental
+                  incarceration through student groups, caregiver connection, school collaboration,
+                  and coordinated access to essential resources.
                 </p>
-                <ul className="space-y-3 font-sans text-[0.9375rem] text-ink-muted">
-                  {missionFocus.map((item) => (
-                    <li key={item} className="pl-4 border-l-2 border-accent/25">
-                      {item}
-                    </li>
-                  ))}
-                </ul>
               </div>
 
               <div className="p-6 md:p-8 lg:p-10 bg-paper-deep/40 flex flex-col justify-center">
-                <span className="section-label">Our Vision</span>
-                <p className="prose-reading-lg mb-6">
-                  A Tennessee where every child affected by parental incarceration has access to
-                  the support, resources, and opportunities they need to thrive—regardless of
-                  their family&apos;s circumstances.
+                <span className="section-label">Our Guiding Commitments</span>
+                <p
+                  className="font-serif text-xl md:text-2xl text-ink tracking-[0.04em] mb-6"
+                  aria-label="Access, Acceptance, Advocacy"
+                >
+                  {commitments.map((word, index) => (
+                    <span key={word}>
+                      <span className="uppercase">{word}</span>
+                      {index < commitments.length - 1 && (
+                        <span className="text-accent/40 mx-2.5" aria-hidden="true">
+                          •
+                        </span>
+                      )}
+                    </span>
+                  ))}
                 </p>
-                <blockquote className="pull-quote font-serif text-lg md:text-xl text-ink leading-relaxed">
-                  &ldquo;We envision communities where these children are not defined by their parents&apos;
-                  situation, but empowered to create their own bright futures.&rdquo;
-                </blockquote>
+                <p className="prose-reading-lg">
+                  Every child deserves access to the relationships, opportunities, and resources they
+                  need; acceptance without stigma or judgment; and advocacy that helps ensure their
+                  needs and experiences are seen, understood, and represented.
+                </p>
               </div>
+            </div>
+          </div>
+        </div>
+      </FadeInSection>
+
+      <FadeInSection className="tone-sage section-divider">
+        <div className="section-container py-12 md:py-16">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-12 items-start">
+            <div className="lg:col-span-4">
+              <span className="section-label">How We Put That Into Practice</span>
+            </div>
+            <div className="lg:col-span-8">
+              <p className="font-serif text-xl md:text-2xl leading-[1.4] text-ink">
+                Through trusted relationships, school partnership, caregiver connection, and
+                coordinated access to resources, Child Arise works alongside schools, families, and
+                community partners to ensure children impacted by parental incarceration are seen,
+                supported, and connected to the people and resources they need—strengthening the
+                network surrounding each child and creating greater belonging, hope, and opportunity.
+              </p>
             </div>
           </div>
         </div>
@@ -107,27 +121,24 @@ export default function AboutPage() {
       <FadeInSection className="editorial-section tone-alt section-divider">
         <div className="section-container">
           <header className="mb-10 md:mb-12 max-w-3xl">
-            <span className="section-label">What guides us</span>
-            <h2 className="mb-4">Our Core Values</h2>
-            <p className="prose-reading-lg">
-              These principles guide every decision we make and every service we provide.
-            </p>
+            <span className="section-label">How we work</span>
+            <h2>Our Four Pillars</h2>
           </header>
 
           <div className="border border-border bg-paper">
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-border">
-              {values.map((value, index) => (
+            <div className="grid grid-cols-1 md:grid-cols-2">
+              {pillars.map((pillar, index) => (
                 <article
-                  key={value.title}
-                  className={`p-6 md:p-8 ${index >= 3 ? 'border-t border-border' : ''}`}
+                  key={pillar.title}
+                  className={`p-6 md:p-8 lg:p-10 ${index % 2 === 1 ? 'md:border-l border-border' : ''} ${index >= 2 ? 'border-t border-border' : ''}`}
                 >
                   <p className="font-sans text-xs font-bold tracking-[0.16em] text-accent uppercase mb-2">
                     {String(index + 1).padStart(2, '0')}
                   </p>
                   <h3 className="font-serif text-lg md:text-xl text-ink mb-2 leading-snug">
-                    {value.title}
+                    {pillar.title}
                   </h3>
-                  <p className="prose-reading text-[0.9375rem]">{value.description}</p>
+                  <p className="prose-reading text-[0.9375rem]">{pillar.description}</p>
                 </article>
               ))}
             </div>
