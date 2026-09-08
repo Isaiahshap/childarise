@@ -49,7 +49,10 @@ export default function AboutPage() {
         }
       >
         <div className="flex flex-col sm:flex-row sm:flex-wrap gap-3">
-          <Link href="/about/staff" className="btn-primary">
+          <Link href="/about/find-support" className="btn-primary">
+            Find support
+          </Link>
+          <Link href="/about/staff" className="btn-ghost">
             Meet our staff
           </Link>
           <Link href="/about/resources" className="btn-ghost">

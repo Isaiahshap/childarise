@@ -6,6 +6,7 @@ const exploreLinks = [
   { name: 'About Child Arise', href: '/about' },
   { name: 'Our Staff', href: '/about/staff' },
   { name: 'Resources', href: '/about/resources' },
+  { name: 'Find Support', href: '/about/find-support' },
   { name: 'Our Services', href: '/services' },
   { name: 'Get Involved', href: '/get-involved' },
   { name: 'Contact', href: '/contact' },

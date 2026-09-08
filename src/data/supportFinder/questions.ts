@@ -1,0 +1,127 @@
+import type { FinderQuestion, SupportNeed } from './types';
+
+export const supportNeedLabels: Record<SupportNeed, string> = {
+  emotional: 'emotional support and counseling connections',
+  mentorship: 'mentorship or positive adult support',
+  school: 'school and academic support',
+  navigation: 'help navigating services and resources',
+  caregiver: 'caregiver support',
+  'family-connection': 'family connection and maintaining relationships',
+  enrichment: 'activities, enrichment, or opportunities for a child',
+  'school-partnership': 'support for a school serving impacted students',
+  'community-partnership': 'community partnership or referral support',
+  advocacy: 'advocacy or help understanding next steps',
+  unsure: 'general guidance on where to start',
+};
+
+export const finderQuestions: FinderQuestion[] = [
+  {
+    id: 'role',
+    title: 'Who are you?',
+    description: 'This helps us choose language and next steps that fit your role.',
+    required: true,
+    options: [
+      { value: 'caregiver', label: 'Parent or caregiver' },
+      { value: 'young-person', label: 'Young person' },
+      { value: 'school-staff', label: 'School staff / counselor / educator' },
+      { value: 'community-org', label: 'Community organization or service provider' },
+      { value: 'family-supporter', label: 'Family member or other supporter' },
+      { value: 'unsure', label: 'I’m not sure / something else' },
+    ],
+  },
+  {
+    id: 'seekingFor',
+    title: 'Who are you looking for support for?',
+    youngPersonTitle: 'Who needs support?',
+    description: 'You can choose the closest match — it does not have to be perfect.',
+    youngPersonDescription: 'Pick the option that best describes who you are hoping to help.',
+    required: true,
+    options: [
+      { value: 'child', label: 'A child or young person' },
+      { value: 'family', label: 'A family or caregiver' },
+      { value: 'students', label: 'Students at a school' },
+      { value: 'multiple', label: 'Multiple families / community members' },
+      { value: 'myself', label: 'Myself' },
+      { value: 'exploring', label: 'I’m exploring resources generally' },
+    ],
+  },
+  {
+    id: 'situation',
+    title: 'Is parental incarceration affecting the child or family?',
+    youngPersonTitle: 'Is a parent’s incarceration part of your situation?',
+    description:
+      'Child Arise focuses on children and families impacted by parental incarceration. Any of these answers are welcome.',
+    required: true,
+    options: [
+      { value: 'currently-incarcerated', label: 'Yes, a parent is currently incarcerated' },
+      { value: 'previously-incarcerated', label: 'Yes, a parent was previously incarcerated' },
+      { value: 'soon', label: 'A parent may be incarcerated soon' },
+      { value: 'complicated', label: 'The situation is more complicated / I’m not sure' },
+      { value: 'behalf-of-others', label: 'I’m looking for information on behalf of others' },
+    ],
+  },
+  {
+    id: 'needs',
+    title: 'What kind of help would be most useful right now?',
+    description: 'Select all that apply. Child Arise helps connect people to support — we do not replace emergency, medical, or legal services.',
+    multi: true,
+    required: true,
+    options: [
+      { value: 'emotional', label: 'Emotional support / counseling connections' },
+      { value: 'mentorship', label: 'Mentorship or positive adult support' },
+      { value: 'school', label: 'School / academic support' },
+      { value: 'navigation', label: 'Help navigating services and resources' },
+      { value: 'caregiver', label: 'Support for a caregiver' },
+      { value: 'family-connection', label: 'Family connection / maintaining relationships' },
+      { value: 'enrichment', label: 'Activities, enrichment, or opportunities for a child' },
+      { value: 'school-partnership', label: 'Support for a school serving impacted students' },
+      { value: 'community-partnership', label: 'Community partnership / referral support' },
+      { value: 'advocacy', label: 'Advocacy or help understanding next steps' },
+      { value: 'unsure', label: 'I’m not sure' },
+    ],
+  },
+  {
+    id: 'location',
+    title: 'Where are you located?',
+    description:
+      'Child Arise Tennessee is based in Nashville and works with families, schools, and partners across Tennessee.',
+    required: true,
+    options: [
+      { value: 'nashville', label: 'Nashville / Davidson County' },
+      { value: 'middle-tn', label: 'Middle Tennessee' },
+      { value: 'elsewhere-tn', label: 'Elsewhere in Tennessee' },
+      { value: 'outside-tn', label: 'Outside Tennessee' },
+      { value: 'unsure', label: 'Not sure' },
+    ],
+  },
+  {
+    id: 'urgency',
+    title: 'How soon do you need help?',
+    description: 'This helps us prioritize contact and resource guidance.',
+    required: true,
+    options: [
+      {
+        value: 'right-away',
+        label: 'Right away',
+        description: 'Child Arise is not an emergency service. If someone is in immediate danger, call 911.',
+      },
+      { value: 'few-days', label: 'Within the next few days' },
+      { value: 'planning', label: 'I’m planning ahead' },
+      { value: 'information', label: 'I’m just looking for information' },
+    ],
+  },
+  {
+    id: 'nextAction',
+    title: 'What would you like to do next?',
+    description: 'Optional — this shapes which next steps we highlight first.',
+    required: false,
+    options: [
+      { value: 'talk', label: 'Talk with Child Arise' },
+      { value: 'resource', label: 'Find a relevant resource' },
+      { value: 'programs', label: 'Learn about programs / support' },
+      { value: 'school-partnership', label: 'Explore school partnership options' },
+      { value: 'refer', label: 'Refer a child or family' },
+      { value: 'recommendations', label: 'Just see recommendations' },
+    ],
+  },
+];

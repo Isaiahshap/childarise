@@ -10,6 +10,7 @@ const aboutLinks = [
   { name: 'About Child Arise', href: '/about' },
   { name: 'Our Staff', href: '/about/staff' },
   { name: 'Resources', href: '/about/resources' },
+  { name: 'Find Support', href: '/about/find-support' },
 ];
 
 const navItems = [
@@ -28,7 +29,8 @@ export function Navbar() {
   const isAboutActive =
     pathname === '/about' ||
     pathname.startsWith('/about/staff') ||
-    pathname.startsWith('/about/resources');
+    pathname.startsWith('/about/resources') ||
+    pathname.startsWith('/about/find-support');
 
   useEffect(() => {
     const handleScroll = () => setIsScrolled(window.scrollY > 20);
