@@ -33,8 +33,6 @@ export default function FindSupportPage() {
           { label: 'About', href: '/about' },
           { label: 'Find Support' },
         ]}
-        image="/images/bethanyimages/IMG_0273.webp"
-        imageAlt="Child Arise Tennessee supporting children and families"
       >
         <div className="flex flex-col sm:flex-row sm:flex-wrap gap-3">
           <Link href="/contact" className="btn-primary">
