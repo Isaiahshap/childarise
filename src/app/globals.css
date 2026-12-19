@@ -1,10 +1,4 @@
 @font-face {
-  font-family: Newsreader;
-  font-weight: 200 800;
-  font-display: swap;
-  src: url('/fonts/newsreader-normal.woff2') format('woff2');
-}
-@font-face {
   font-family: Archivo;
   font-stretch: 62% 125%;
   font-weight: 100 900;
@@ -20,7 +14,6 @@
   --mint: #8bf1ce;
   --surface: #eff3f1;
   --rule: #c4cdca;
-  --serif: Newsreader, Georgia, serif;
   --sans: Archivo, Arial, sans-serif;
   --ease: cubic-bezier(.2,.7,.2,1);
   --header: clamp(5rem, 6.25vw, 5.75rem);

@@ -1,11 +1,13 @@
 import './connected-list.css';
 
+type Entry = { title: string; description: string };
+
 interface ConnectedListProps {
   id: string;
   label: string;
   title: string;
   intro?: string;
-  items: { title: string; description: string }[];
+  items: readonly [Entry, Entry, Entry, Entry];
 }
 
 // Each curve has its own view box. Its top edge follows the number of its row.
@@ -18,7 +20,7 @@ const curves = [
 
 export function ConnectedList({ id, label, title, intro, items }: ConnectedListProps) {
   return (
-    <section id={id} className="section-divider editorial-section" aria-labelledby={`${id}-title`}>
+    <section id={id} className="connected-section section-divider editorial-section" aria-labelledby={`${id}-title`}>
       <div className="section-container connected-list">
         <header>
           <span className="section-label">{label}</span>

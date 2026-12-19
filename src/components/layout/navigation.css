@@ -127,3 +127,20 @@
 .directory { color: var(--ink); --focus: var(--accent); }
 .directory .section-container { width: 100%; }
 .bar-donate::after { rotate: -45deg; }
+
+@media (min-width: 980px) {
+  .nav-item { position: relative; }
+  .nav-item::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 calc((46px - var(--header)) / 2);
+    height: 2px;
+    background: currentColor;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform .22s var(--ease);
+  }
+  .nav-item:is(:hover,:focus-visible,[aria-current],[data-active="true"],[aria-expanded="true"])::after {
+    transform: scaleX(1);
+  }
+}

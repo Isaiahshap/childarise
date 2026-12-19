@@ -13,11 +13,14 @@
   .cover .connections path:nth-child(4) { animation-delay: .24s; }
 
   @supports (animation-timeline: view()) {
-    .perspective .connections path {
-      stroke-dasharray: 1;
-      animation: join-lines linear both;
+    @keyframes upstream {
+      from { clip-path: inset(-4% 100% -4% 0); }
+      to { clip-path: inset(-4% 0 -4% 0); }
+    }
+    .river-bend svg {
+      animation: upstream linear both;
       animation-timeline: view();
-      animation-range: entry 0% cover 40%;
+      animation-range: entry 0% cover 33%;
     }
   }
 }

@@ -25,7 +25,7 @@ const pillars = [
     description:
       'Connecting families with practical resources and community partners that can help address barriers and strengthen stability.',
   },
-];
+] as const;
 
 export default function AboutPage() {
   return (

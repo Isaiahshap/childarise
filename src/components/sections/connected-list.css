@@ -1,3 +1,5 @@
+.connected-section:target { scroll-margin-top: -1rem; }
+
 .connected-list {
   --heading: clamp(1.375rem, 2vw, 2rem);
   --number-height: calc(1.1 * var(--heading));
@@ -87,4 +89,9 @@
   .connected-list .strand:nth-of-type(3) { margin-left: 28%; }
   .connected-list .strand:nth-of-type(4) { margin-left: 42%; }
   .strand svg { display: none; }
+}
+
+@supports not (grid-template-rows: subgrid) {
+  .connected-list .strand { display: none; }
+  .connected-list ol { display: block; }
 }

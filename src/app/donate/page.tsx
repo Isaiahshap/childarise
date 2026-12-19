@@ -27,7 +27,7 @@ const impactAreas = [
     description:
       'Emergency stabilization and resource navigation when families face acute need.',
   },
-];
+] as const;
 
 export default function DonatePage() {
   useEffect(() => {
