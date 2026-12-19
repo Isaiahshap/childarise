@@ -68,7 +68,7 @@ export function Navbar() {
   }, [open, about]);
 
   return (
-    <header className="site-bar" ref={header} data-open={open}
+    <header className="site-bar tone-accent" ref={header} data-open={open}
       data-home={pathname === '/'} data-overlay={pathname === '/' && !open && !scrolled}
       onBlur={event => { if (!event.currentTarget.contains(event.relatedTarget)) close(); }}>
       <div className="section-container bar-inner">

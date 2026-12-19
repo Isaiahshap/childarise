@@ -82,8 +82,8 @@ export default function RootLayout({
       <head>
         <link rel="apple-touch-icon" href="/images/logo.png" />
         <link rel="preload" href="/fonts/archivo.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
-        <meta name="theme-color" content="#ffffff" />
-        <meta name="color-scheme" content="light" />
+        <meta name="theme-color" content="#1a322d" />
+        <meta name="color-scheme" content="light dark" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
       </head>
       <body>

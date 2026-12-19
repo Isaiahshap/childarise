@@ -155,8 +155,8 @@
   padding: 0.75rem 1rem;
   font-size: 1rem;
   border-left: 3px solid currentColor;
-  background: #ffe7e0;
-  color: #862b19;
+  background: var(--error-surface);
+  color: var(--error);
 }
 
 .contact-status {
@@ -165,8 +165,8 @@
   bottom: 2rem;
   z-index: 50;
   width: min(24rem, 90vw);
-  background: var(--ink);
-  color: var(--paper);
+  background: var(--pine);
+  color: var(--linen);
   padding: 1.25rem;
   border-left: 4px solid var(--accent);
 }

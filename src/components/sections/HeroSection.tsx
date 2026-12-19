@@ -6,7 +6,7 @@ import './cover.css';
 
 export function HeroSection() {
   return (
-    <section aria-labelledby="cover-title">
+    <section className="tone-accent landing" aria-labelledby="cover-title">
       <div className="cover">
         {/* Serve the full-resolution WebP of hro.png without waiting for a server-side resize. */}
         <Image src="/images/hro.webp" alt="Children and families in Tennessee" fill preload unoptimized />

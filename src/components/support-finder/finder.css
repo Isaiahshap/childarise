@@ -130,7 +130,7 @@
 }
 
 .finder-choice:has(input:checked) {
-  background: var(--mint);
+  background: color-mix(in srgb, var(--accent) 18%, var(--paper));
 }
 
 .finder-choice small,
@@ -141,7 +141,7 @@
 }
 
 .finder-error {
-  color: #862b19;
+  color: var(--error);
   margin-top: 1rem;
 }
 
@@ -172,7 +172,7 @@
 }
 
 .finder-notice[role="status"] {
-  background: var(--mint);
+  background: color-mix(in srgb, var(--accent) 18%, var(--paper));
 }
 
 .finder-results h3 {

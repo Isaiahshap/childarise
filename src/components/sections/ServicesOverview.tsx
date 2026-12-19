@@ -64,8 +64,10 @@ export function ServicesOverview() {
           </div>
           <div>
             {programs.map((program, index) => (
-              <article key={program.number} onPointerEnter={event => {
-                if (event.pointerType === 'mouse') setActive(index);
+              <article key={program.number} onPointerMove={event => {
+                if (index !== active && event.pointerType === 'mouse') {
+                  setActive(index);
+                }
               }}>
                 <span>{program.number}</span>
                 <div>

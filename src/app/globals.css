@@ -7,24 +7,48 @@
 }
 
 :root {
-  --paper: #fff;
-  --ink: #101816;
-  --muted: #41514d;
-  --accent: #00644f;
-  --mint: #8bf1ce;
-  --surface: #eff3f1;
-  --rule: #c4cdca;
+  color-scheme: light;
+  --linen: #e8e8de;
+  --pine: #1a322d;
+  --mint: #a5d4bc;
+  --paper: var(--linen);
+  --ink: #20332f;
+  --muted: #44564e;
+  --accent: #195e4b;
+  --surface: #d7dfd6;
+  --rule: #aebeb4;
+  --action-hover: #114635;
+  --error: #862b19;
+  --error-surface: #efdad1;
   --sans: Archivo, Arial, sans-serif;
   --ease: cubic-bezier(.2,.7,.2,1);
   --header: clamp(5rem, 6.25vw, 5.75rem);
   --chapter: clamp(3rem, 5.7vw, 5.5rem);
   --gutter: clamp(1.5rem, 4vw, 4rem);
-  --focus: #315ccc;
+  --focus: #3154a5;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --paper: #182b28;
+    --ink: #dfe3d9;
+    --muted: #bac8bf;
+    --accent: #9dcfb8;
+    --surface: #223b35;
+    --rule: #496258;
+    --focus: var(--mint);
+    --action-hover: #b9dbc8;
+    --error: #f5b8a6;
+    --error-surface: #482e28;
+  }
+  main :is(.feature-photo, .page-photo, .service-photo, .staff-portrait, .staff-index) img {
+    filter: brightness(.86);
+  }
 }
 *,
 *::before,
 *::after { box-sizing: border-box; }
-html { scroll-padding-top: calc(var(--header) + 1rem); -webkit-text-size-adjust: 100%; }
+html { background: var(--paper); scroll-padding-top: calc(var(--header) + 1rem); -webkit-text-size-adjust: 100%; }
 body {
   margin: 0;
   background: var(--paper);
@@ -41,17 +65,17 @@ button,input,select,textarea { font: inherit; color: inherit; }
 button { cursor: pointer; border: none; background: none; padding: 0; }
 button:disabled { cursor: not-allowed; }
 :focus-visible { outline: 3px solid var(--focus); outline-offset: 4px; }
-::selection { background: var(--mint); color: var(--ink); }
+::selection { background: var(--mint); color: var(--pine); }
 h1,h2,h3,h4 {
   font-family: var(--sans);
-  font-weight: 710;
-  letter-spacing: -.047em;
-  line-height: 1.06;
+  font-weight: 650;
+  letter-spacing: -.032em;
+  line-height: 1.11;
   text-wrap: balance;
 }
 h1 { font-size: clamp(3rem, 6.45vw, 6.4rem); }
 h2 { font-size: clamp(2.25rem, 4.2vw, 4.25rem); }
-h3 { font-size: clamp(1.6rem, 2.55vw, 2.5rem); line-height: 1.1; letter-spacing: -.036em; }
+h3 { font-size: clamp(1.5rem, 2.4vw, 2.375rem); line-height: 1.16; letter-spacing: -.025em; }
 h4 { font-size: 1.5rem; }
 p,li { text-wrap: pretty; }
 strong { font-weight: 650; }
@@ -83,13 +107,16 @@ mark { color: var(--accent); background: none; }
 .tone-light { background: var(--surface); }
 .tone-accent {
   --focus: var(--mint);
-  --muted: #e0ece7;
-  --rule: #ffffff4d;
-  background: var(--ink);
-  color: var(--paper);
+  --ink: var(--linen);
+  --muted: #bccdc4;
+  --rule: #516d63;
+  --paper: var(--pine);
+  --accent: var(--mint);
+  --action-hover: #bcdfcb;
+  background: var(--paper);
+  color: var(--ink);
 }
-.tone-accent :is(.section-label,mark) { color: var(--mint); }
-.tone-accent:has(> .cta-layout) { background: #003e34; }
+.tone-accent:has(> .cta-layout) { background: #20473e; }
 .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; }
 .btn-primary,.btn-ghost {
   display: inline-flex;
@@ -102,19 +129,15 @@ mark { color: var(--accent); background: none; }
   text-align: center;
   font: 675 clamp(1.02rem, 1.28vw, 1.2rem)/1.25 var(--sans);
   letter-spacing: -.02em;
-  color: white;
+  color: var(--paper);
   border: 1px solid transparent;
   background: var(--accent);
   transition: color .18s, background .18s, border-color .18s;
 }
-.tone-accent .btn-primary { background: var(--mint); color: var(--ink); }
-.tone-accent .btn-primary:not(:disabled):is(:hover,:focus-visible) { background: white; }
 .btn-ghost { background: transparent; border-color: currentColor; color: inherit; }
-.btn-primary:not(:disabled):is(:hover,:focus-visible) { background: #003f34; }
-.btn-ghost:not(:disabled):is(:hover,:focus-visible) { background: var(--ink); color: white; border-color: var(--ink); }
-.tone-accent .btn-ghost:not(:disabled):is(:hover,:focus-visible) { background: white; color: var(--ink); }
+.btn-primary:not(:disabled):is(:hover,:focus-visible) { background: var(--action-hover); }
+.btn-ghost:not(:disabled):is(:hover,:focus-visible) { background: color-mix(in srgb, var(--accent) 12%, transparent); color: var(--accent); }
 .btn-ghost::after { color: var(--accent); }
-.tone-accent .btn-ghost::after { color: var(--mint); }
 .btn-ghost:is(:hover,:focus-visible)::after { color: inherit; }
 :is(.btn-primary,.btn-ghost)::after {
   content: "";
