@@ -1,6 +1,9 @@
+'use client';
+
+import { useState } from 'react';
+import { ArrowRight } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { FadeInSection } from '@/components/ui/FadeIn';
 
 const programs = [
   {
@@ -9,22 +12,24 @@ const programs = [
     description:
       'We connect children and families to trusted mental health resources through schools and community partners — including counseling referrals, group therapeutic supports, school collaboration, and crisis coordination.',
     image: '/images/bethanyimages/IMG_0273.webp',
-    featured: true,
   },
   {
     number: '02',
+    image: '/images/pexels-li-abasov-1056408160-20467027.webp',
     title: 'Mentorship & Life Skills',
     description:
       'Consistent relationships and positive role models through mentorship, resilience workshops, and youth leadership development.',
   },
   {
     number: '03',
+    image: '/images/bethanyimages/IMG_3643.webp',
     title: 'Academic & College Support',
     description:
       'Advocacy and coordination helping families navigate educational systems and access resources for long-term success.',
   },
   {
     number: '04',
+    image: '/images/therapy.webp',
     title: 'Family Connection Services',
     description:
       'Strategies to help families stay connected — visitation support, transportation, and communication guidance.',
@@ -32,65 +37,52 @@ const programs = [
 ];
 
 export function ServicesOverview() {
-  const [featured, ...rest] = programs;
+  const [active, setActive] = useState(0);
 
   return (
-    <FadeInSection className="section-divider tone-alt editorial-section" aria-labelledby="programs-heading">
+    <section className="editorial-section programs" aria-labelledby="programs-heading">
       <div className="section-container">
-        <header className="mb-10 md:mb-12 max-w-3xl">
-          <span className="section-label">Programs</span>
-          <h2 id="programs-heading" className="mb-4">
-            Comprehensive support for children and families
-          </h2>
+        <header className="spread-title">
+          <div>
+            <span className="section-label">Programs</span>
+            <h2 id="programs-heading">Comprehensive support for children and families</h2>
+          </div>
           <p className="prose-reading-lg">
             Six core service areas — from emotional health to family connection — delivered through trauma-informed care and community partnership across Tennessee.
           </p>
         </header>
-
-        <div className="border border-border bg-paper">
-          <article className="grid grid-cols-1 lg:grid-cols-2 border-b border-border">
-            <div className="photo-wrap relative aspect-[4/3] lg:aspect-auto lg:min-h-[18rem]">
-              <Image
-                src={featured.image!}
-                alt={featured.title}
-                fill
-                className="object-cover object-center"
-                sizes="(max-width: 1024px) 100vw, 40vw"
-              />
+        <div className="program-list">
+          <div className="program-print">
+            <div className="program-sticky">
+              <div className="feature-photo">
+                {programs.map(({ image, title }, index) => (
+                  <Image key={image} src={image} alt={title} fill sizes="(max-width: 850px) 90vw, 43vw"
+                    aria-hidden={active !== index} data-active={active === index} />
+                ))}
+              </div>
             </div>
-            <div className="p-6 md:p-8 lg:p-10 flex flex-col justify-center">
-              <p className="font-sans text-xs font-bold tracking-[0.16em] text-accent uppercase mb-2">
-                {featured.number}
-              </p>
-              <h3 className="text-xl md:text-2xl mb-3 leading-snug">{featured.title}</h3>
-              <p className="prose-reading">{featured.description}</p>
-            </div>
-          </article>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-border">
-            {rest.map((program) => (
-              <article key={program.number} className="p-6 md:p-8">
-                <p className="font-sans text-xs font-bold tracking-[0.16em] text-accent uppercase mb-2">
-                  {program.number}
-                </p>
-                <h3 className="font-serif text-lg md:text-xl text-ink mb-2 leading-snug">
-                  {program.title}
-                </h3>
-                <p className="prose-reading text-[0.9375rem]">{program.description}</p>
+          </div>
+          <div>
+            {programs.map((program, index) => (
+              <article key={program.number} onPointerEnter={event => {
+                if (event.pointerType === 'mouse') setActive(index);
+              }}>
+                <span>{program.number}</span>
+                <div>
+                  <h3><Link onFocus={() => setActive(index)} href={`/services#service-${program.number}`}>
+                    {program.title}<ArrowRight aria-hidden strokeWidth={1.5} />
+                  </Link></h3>
+                  <p>{program.description}</p>
+                </div>
               </article>
             ))}
+            <div className="program-more">
+              <p>Plus caregiver support and enrichment programs.</p>
+              <Link className="btn-primary" href="/services">Explore all programs</Link>
+            </div>
           </div>
         </div>
-
-        <div className="mt-8 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-          <p className="font-sans text-sm text-ink-soft">
-            Plus caregiver support and enrichment programs.
-          </p>
-          <Link href="/services" className="btn-ghost shrink-0">
-            Explore all programs
-          </Link>
-        </div>
       </div>
-    </FadeInSection>
+    </section>
   );
 }

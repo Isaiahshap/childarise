@@ -7,7 +7,7 @@ export function ScrollToTop() {
   const pathname = usePathname();
 
   useLayoutEffect(() => {
-    window.scrollTo(0, 0);
+    if (!window.location.hash) window.scrollTo(0, 0);
   }, [pathname]);
 
   return null;

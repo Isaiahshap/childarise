@@ -15,12 +15,12 @@ export function Breadcrumbs({ items }: BreadcrumbsProps) {
       {items.map((item, index) => {
         const isLast = index === items.length - 1;
         return (
-          <span key={item.label} className="inline-flex items-center gap-2">
+          <span key={item.label}>
             {index > 0 && <span className="breadcrumbs-sep" aria-hidden="true">/</span>}
             {item.href && !isLast ? (
               <Link href={item.href}>{item.label}</Link>
             ) : (
-              <span aria-current={isLast ? 'page' : undefined} className={isLast ? 'text-ink' : undefined}>
+              <span aria-current={isLast ? 'page' : undefined}>
                 {item.label}
               </span>
             )}

@@ -62,6 +62,7 @@ export function SupportFinder() {
   const searchParams = useSearchParams();
   const baseId = useId();
   const liveRegionRef = useRef<HTMLDivElement>(null);
+  const activeStepRef = useRef<HTMLDivElement>(null);
   const startedRef = useRef(false);
 
   const initial = useMemo(
@@ -117,6 +118,13 @@ export function SupportFinder() {
       liveRegionRef.current.textContent = 'Your personalized support recommendations are ready.';
     }
   }, [phase, stepIndex, currentQuestion, totalSteps, isYoungPerson]);
+
+  // Restore reading order when changing steps, including after a long checkbox list.
+  useEffect(() => {
+    if (stepKey === 0) return;
+    activeStepRef.current?.focus({ preventScroll: true });
+    activeStepRef.current?.scrollIntoView({ block: 'start', behavior: 'instant' });
+  }, [stepKey]);
 
   const setSingleAnswer = (id: QuestionId, value: string) => {
     setAnswers((prev) => {
@@ -249,65 +257,51 @@ export function SupportFinder() {
     return currentQuestion.options;
   }, [currentQuestion, isYoungPerson]);
 
-  const useTwoColumn =
-    Boolean(currentQuestion) &&
-    !currentQuestion?.multi &&
-    options.every((option) => !option.description) &&
-    options.length >= 4;
-
   return (
-    <div>
+    <>
       <div ref={liveRegionRef} className="sr-only" aria-live="polite" aria-atomic="true" />
 
-      {phase === 'questions' && currentQuestion && (
-        <div className="border border-border bg-paper overflow-hidden">
-          {stepIndex === 0 && (
-            <div className="border-b border-border bg-paper-deep/30 px-6 py-5 md:px-8 md:py-6 lg:px-10">
-              <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-8 items-start">
-                <div className="lg:col-span-8">
-                  <span className="section-label mb-3">Support finder</span>
-                  <p className="font-serif text-xl md:text-2xl text-ink leading-snug mb-2">
-                    Not sure where to start? Answer a few questions and we&apos;ll point you toward
-                    support that may fit.
-                  </p>
-                  <p className="prose-reading text-[0.9375rem] mb-0 max-w-2xl">
-                    Recommendations are a starting point only. They do not replace emergency,
-                    medical, legal, or mental health services.
-                  </p>
-                </div>
-                <div className="lg:col-span-4 lg:pt-8">
-                  <ul className="space-y-2 font-sans text-sm text-ink-soft">
-                    <li className="pl-3 border-l-2 border-accent/30">No email required</li>
-                    <li className="pl-3 border-l-2 border-accent/30">About 2 minutes</li>
-                    <li className="pl-3 border-l-2 border-accent/30">Private — nothing sensitive stored</li>
-                  </ul>
-                </div>
-              </div>
+      {phase === 'questions' && stepIndex === 0 && (
+        <div className="tone-light">
+          <div className="section-container finder-intro">
+            <div>
+              <span className="section-label">Support finder</span>
+              <p>
+                Not sure where to start? Answer a few questions and we&apos;ll point you toward
+                support that may fit.
+              </p>
+              <p>
+                Recommendations are a starting point only. They do not replace emergency,
+                medical, legal, or mental health services.
+              </p>
             </div>
-          )}
+            <ul>
+              <li>No email required</li>
+              <li>About 2 minutes</li>
+              <li>Private — nothing sensitive stored</li>
+            </ul>
+          </div>
+        </div>
+      )}
 
-          <div key={stepKey} className="p-6 md:p-8 lg:p-10 animate-fade-in">
-            <SupportFinderProgress currentStep={stepIndex + 1} totalSteps={totalSteps} />
-
-            <fieldset className="min-w-0">
-              <legend className="mb-2 w-full">
-                <h2 className="text-2xl md:text-[1.875rem] lg:text-[2.125rem] leading-snug max-w-2xl">
-                  {questionTitle}
-                </h2>
-              </legend>
-              {questionDescription ? (
-                <p className="prose-reading mb-6 md:mb-8 max-w-2xl">{questionDescription}</p>
-              ) : (
-                <div className="mb-6 md:mb-8" />
+      <div ref={activeStepRef} tabIndex={-1} className="finder-step section-container">
+        {phase === 'questions' && currentQuestion && (
+          <div className="finder-layout">
+            <header>
+              <SupportFinderProgress currentStep={stepIndex + 1} totalSteps={totalSteps} />
+              <h2 id={`${baseId}-title`}>{questionTitle}</h2>
+              {questionDescription && (
+                <p id={`${baseId}-description`} className="prose-reading">
+                  {questionDescription}
+                </p>
               )}
+            </header>
 
-              <div
-                className={
-                  useTwoColumn
-                    ? 'grid grid-cols-1 sm:grid-cols-2 gap-3'
-                    : 'grid grid-cols-1 gap-3'
-                }
-                role={currentQuestion.multi ? 'group' : undefined}
+            <div className="finder-workspace">
+              <fieldset
+                key={stepKey}
+                aria-labelledby={`${baseId}-title`}
+                aria-describedby={questionDescription ? `${baseId}-description` : undefined}
               >
                 {options.map((option) => {
                   const selected = currentQuestion.multi
@@ -333,50 +327,35 @@ export function SupportFinder() {
                     />
                   );
                 })}
+              </fieldset>
+              {error && <p className="finder-error" role="alert">{error}</p>}
+              <div className="actions finder-actions">
+                <button type="button" className="btn-ghost" disabled={stepIndex === 0} onClick={goBack}>
+                  Back
+                </button>
+                <button type="button" className="btn-primary" onClick={goContinue}>
+                  {stepIndex >= totalSteps - 1 ? 'See recommendations' : 'Continue'}
+                </button>
               </div>
-            </fieldset>
-
-            {error ? (
-              <p
-                className="mt-5 font-sans text-sm text-red-800 border border-red-300/80 bg-red-50 px-4 py-3"
-                role="alert"
-              >
-                {error}
-              </p>
-            ) : null}
-
-            <div className="mt-8 pt-6 border-t border-border flex flex-col-reverse sm:flex-row sm:items-center sm:justify-between gap-3">
-              <button
-                type="button"
-                className="btn-ghost justify-center disabled:opacity-40 disabled:pointer-events-none"
-                onClick={goBack}
-                disabled={stepIndex === 0}
-                aria-disabled={stepIndex === 0}
-              >
-                Back
-              </button>
-              <button type="button" className="btn-primary justify-center min-w-[10rem]" onClick={goContinue}>
-                {stepIndex >= totalSteps - 1 ? 'See recommendations' : 'Continue'}
-              </button>
             </div>
           </div>
-        </div>
-      )}
+        )}
 
-      {phase === 'results' && result && (
-        <SupportFinderResults result={result} onRestart={restart} />
-      )}
+        {phase === 'results' && result && (
+          <SupportFinderResults result={result} onRestart={restart} />
+        )}
 
-      {phase === 'results' && !result && (
-        <div className="border border-border bg-paper p-6 md:p-8">
-          <p className="prose-reading mb-6">
-            We couldn&apos;t build recommendations from the current answers. Please start again.
-          </p>
-          <button type="button" className="btn-primary" onClick={restart}>
-            Start over
-          </button>
-        </div>
-      )}
-    </div>
+        {phase === 'results' && !result && (
+          <div className="editorial-section">
+            <p className="prose-reading">
+              We couldn&apos;t build recommendations from the current answers. Please start again.
+            </p>
+            <button type="button" className="btn-primary" onClick={restart}>
+              Start over
+            </button>
+          </div>
+        )}
+      </div>
+    </>
   );
 }

@@ -1,0 +1,49 @@
+.breadcrumbs {
+  display: flex;
+  align-items: center;
+  gap: .65rem;
+  flex-wrap: wrap;
+  padding: 1.5rem 0;
+  color: var(--muted);
+  font: 540 .845rem/1.5 var(--sans);
+}
+.breadcrumbs a { text-decoration: underline; text-underline-offset: .2em; text-decoration-color: var(--rule); }
+.breadcrumbs a:hover { color: var(--accent); text-decoration-color: currentColor; }
+.breadcrumbs-sep { margin-right: .65rem; }
+.page-hero { padding-bottom: var(--chapter); }
+.page-spread {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0,1fr));
+  align-items: center;
+  gap: var(--gutter);
+  margin-top: clamp(1.5rem, 3vw, 3.25rem);
+}
+.page-spread h1 { font-size: clamp(3rem, 5.65vw, 5.5rem); overflow-wrap: anywhere; }
+.page-spread header .page-intro { margin-top: 1.65rem; }
+.page-intro > p { font-size: clamp(1.125rem,1.55vw,1.5rem); line-height: 1.45; letter-spacing: -.018em; max-width: 48ch; }
+.page-intro .actions { margin-top: 2rem; gap: .85rem; }
+.page-intro .actions .text-link { padding: .75rem .4rem; }
+.page-meta { color: var(--muted); font-size: .875rem; margin-top: 1.6rem; }
+.page-photo { position: relative; aspect-ratio: 4/3; max-height: 29rem; justify-self: center; max-width: 100%; width: 100%; }
+.page-photo img { object-fit: cover; }
+.portrait-photo { max-width: 22rem; }
+.title-spread { align-items: start; }
+.title-spread h1 { font-size: clamp(3rem,6.6vw,6.4rem); }
+.title-spread .page-intro > p {
+  font-weight: 650;
+  font-size: clamp(1.35rem,2vw,2rem);
+  line-height: 1.28;
+  letter-spacing: -.033em;
+}
+.title-spread:has(+ *) { margin-bottom: var(--gutter); }
+@media (max-width: 850px) {
+  .page-spread { grid-template-columns: 1fr; gap: 1.75rem; margin-top: 1rem; }
+  .page-spread h1 { font-size: clamp(2.35rem,10vw,4.6rem); }
+  .page-spread header .page-intro { margin-top: 1.15rem; }
+  .page-intro .actions { margin-top: 1.5rem; }
+  .page-photo { aspect-ratio: 1.5; }
+}
+@media (max-width: 550px), (min-width: 851px) and (max-width: 1050px) {
+  .page-intro .actions :is(.btn-primary,.btn-ghost) { width: 100%; justify-content: space-between; }
+  .page-intro .actions .text-link { padding: .5rem 0; }
+}

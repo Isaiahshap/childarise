@@ -1,0 +1,148 @@
+.giving-rationale,
+.giving-directory,
+.giving-pathways > header,
+.giving-pathways > article,
+.giving-form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem var(--gutter);
+}
+
+.giving-rationale,
+.giving-directory,
+.giving-form {
+  padding-block: var(--chapter);
+}
+
+.giving-rationale,
+.giving-pathways > header {
+  align-items: center;
+}
+
+.giving-rationale h2,
+.giving-statement {
+  font: 680 clamp(1.5rem, 2.55vw, 2.5rem)/1.17 var(--sans);
+  letter-spacing: -.04em;
+  text-wrap: pretty;
+}
+
+.giving-figure {
+  font-weight: 600;
+}
+
+.giving-figure strong {
+  display: block;
+  margin-bottom: .15em;
+  font-size: clamp(3.25rem, 7.3vw, 7rem);
+  line-height: 1;
+  letter-spacing: -.065em;
+  font-weight: 720;
+}
+
+.giving-directory h2,
+.giving-form h2 {
+  margin-bottom: 1.25rem;
+}
+
+.giving-entries article + article {
+  margin-top: var(--gutter);
+  border-top: 1px solid var(--rule);
+  padding-top: var(--gutter);
+}
+
+.giving-entries .section-label { margin-bottom: .75rem; }
+.giving-entries a { margin-top: 1.5rem; }
+
+.giving-entry {
+  display: grid;
+  grid-template-columns: 2.5em minmax(0, 1fr);
+  gap: .75rem;
+}
+
+.giving-index {
+  font-weight: 700;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+}
+
+.giving-entry h3,
+.giving-entries h3 {
+  margin-bottom: .75rem;
+}
+
+.giving-pathways > header { padding-bottom: var(--gutter); }
+
+.giving-pathways > article {
+  border-top: 1px solid var(--rule);
+  padding-block: var(--gutter);
+}
+
+.giving-pathways > article:last-child { padding-bottom: 0; }
+
+.giving-pathways li {
+  font-weight: 560;
+  line-height: 1.45;
+  letter-spacing: -.015em;
+}
+
+.giving-pathways li + li {
+  margin-top: 1rem;
+  border-top: 1px solid var(--rule);
+  padding-top: 1rem;
+}
+
+/* The embed comes before tax information on narrow screens. */
+.giving-form { grid-template-rows: auto 1fr; }
+.giving-widget { grid-area: 1 / 2 / 3; }
+
+.giving-widget > div {
+  width: min(100%, 26rem);
+  margin-inline: auto;
+}
+
+.giving-facts {
+  font-size: 1rem;
+}
+
+.giving-facts dl { margin-bottom: 2rem; }
+.giving-facts dl > div {
+  display: grid;
+  grid-template-columns: minmax(7rem, 30%) 1fr;
+  gap: .4rem 1.25rem;
+  border-top: 1px solid var(--rule);
+  padding-block: 1rem;
+}
+
+.giving-facts dl > div:last-child { border-bottom: 1px solid var(--rule); }
+.giving-facts dt { font-weight: 600; }
+.giving-facts dd { color: var(--muted); }
+
+@media (max-width: 850px) {
+  .giving-rationale,
+  .giving-directory,
+  .giving-pathways > header,
+  .giving-pathways > article,
+  .giving-form {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .giving-figure strong { font-size: clamp(3.25rem, 15vw, 6rem); }
+
+  .giving-entries article:first-child {
+    border-top: 1px solid var(--rule);
+    padding-top: var(--gutter);
+  }
+
+  .giving-pathways ul { padding-left: calc(2.5em + .75rem); }
+  .giving-form { grid-template-rows: auto; }
+  .giving-widget { grid-area: auto; }
+}
+
+@media (max-width: 36rem) {
+  .giving-entry,
+  .giving-facts dl > div {
+    grid-template-columns: 1fr;
+  }
+
+  .giving-pathways ul { padding: 0; }
+}

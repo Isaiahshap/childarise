@@ -1,0 +1,21 @@
+.thank-you {
+  width: min(90vw, 34rem);
+  padding: clamp(1.5rem, 4vw, 3rem);
+  border: 1px solid var(--ink);
+  background: var(--paper);
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+
+.thank-you::backdrop {
+  background: color-mix(in srgb, var(--ink) 65%, transparent);
+}
+
+.thank-you h2 {
+  margin-block: 1.5rem 1rem;
+  font-size: clamp(2.5rem, 4.5vw, 3.5rem);
+}
+
+.thank-you p + p {
+  margin-block: 1rem 2rem;
+}

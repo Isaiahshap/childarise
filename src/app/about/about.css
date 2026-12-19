@@ -1,0 +1,54 @@
+.about-registration {
+  color: var(--muted);
+  font-size: .875rem;
+}
+
+.about-mission,
+.about-practice {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.75rem var(--gutter);
+  align-items: start;
+}
+
+.about-mission > p,
+.about-practice > p {
+  font: 680 clamp(1.375rem, 2.1vw, 2.1rem) / 1.25 var(--sans);
+  letter-spacing: -.035em;
+}
+
+.about-commitments {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: .15em;
+  font-size: min(5.1vw, 4.6rem);
+}
+
+.about-commitments [aria-hidden] {
+  font-size: .45em;
+  align-self: center;
+}
+
+.about-practice {
+  border-top: 1px solid var(--ink);
+  margin-top: clamp(2rem, 3vw, 3rem);
+  padding-top: clamp(2rem, 3vw, 3rem);
+}
+
+@media (max-width: 759px) {
+  .about-mission,
+  .about-practice {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .about-commitments {
+    display: grid;
+    font-size: min(13.5vw, 3.75rem);
+    gap: 0;
+  }
+
+  .about-commitments [aria-hidden] {
+    display: none;
+  }
+}

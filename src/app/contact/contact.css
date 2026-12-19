@@ -1,0 +1,216 @@
+.contact-jump::after {
+  rotate: 45deg;
+}
+
+.contact-invitation,
+.contact-header,
+.contact-directory > div,
+.contact-compose,
+.contact-form,
+.contact-pair {
+  display: grid;
+}
+
+.contact-invitation {
+  grid-template-columns: 1fr 2.5fr;
+  align-items: baseline;
+  gap: 1rem 4vw;
+  padding-block: clamp(2.5rem, 5vw, 5.5rem);
+}
+
+.contact-invitation > div p,
+.contact-directory dd:last-child,
+.contact-form .actions p {
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.contact-invitation > p {
+  font: 670 clamp(1.375rem, 2.2vw, 2.15rem)/1.28 var(--sans);
+  letter-spacing: -0.035em;
+  text-wrap: pretty;
+}
+
+.contact-header {
+  grid-template-columns: 1.2fr 1fr;
+  gap: 1rem 4vw;
+  align-items: end;
+  margin-bottom: clamp(2rem, 4vw, 3.5rem);
+}
+
+.contact-directory {
+  margin: 0;
+  border-bottom: 1px solid var(--rule);
+}
+
+.contact-directory > div {
+  grid-template-columns: 0.5fr 1.25fr 1fr;
+  gap: 0.375rem 2vw;
+  align-items: center;
+  border-top: 1px solid var(--rule);
+  padding-block: clamp(1.5rem, 2.5vw, 2.5rem);
+}
+
+.contact-directory dt {
+  font-size: 1rem;
+  font-weight: 680;
+}
+
+.contact-directory dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.contact-directory dd:first-of-type {
+  font: 640 clamp(1.25rem, 2.2vw, 2rem)/1.25 var(--sans);
+  letter-spacing: -0.03em;
+}
+
+.contact-directory a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 0.14em;
+  text-decoration-thickness: 1px;
+}
+
+.contact-directory a:is(:hover, :focus-visible) {
+  color: var(--ink);
+  text-decoration-thickness: 2px;
+}
+
+.contact-compose {
+  grid-template-columns: 40% minmax(0, 1fr);
+}
+
+.contact-compose header {
+  padding-right: var(--gutter);
+}
+
+.contact-compose h2 {
+  margin-bottom: 1.25rem;
+  text-wrap: balance;
+}
+
+.contact-compose ul {
+  padding: 0;
+  list-style: none;
+  margin: 1.5rem 0 0;
+  font-size: 0.95rem;
+}
+
+.contact-compose li {
+  border-top: 1px solid var(--rule);
+  padding-block: 0.625rem;
+}
+
+.contact-form {
+  grid-template-columns: minmax(0, 1fr);
+  padding-left: var(--gutter);
+  border-left: 1px solid var(--rule);
+  align-content: start;
+}
+
+.contact-form,
+.contact-pair {
+  gap: 1.5rem;
+}
+
+.contact-pair {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.contact-form label {
+  display: block;
+  font-weight: 600;
+  font-size: 0.9375rem;
+  margin-bottom: 0.5rem;
+}
+
+.contact-form :is(input, select, textarea) {
+  display: block;
+  width: 100%;
+  border: 1px solid var(--muted);
+  border-radius: 0;
+  background: var(--paper);
+  color: var(--ink);
+  padding: 0.875rem;
+  font: 400 1rem/1.5 var(--sans);
+}
+
+.contact-form :is(input, select, textarea):focus {
+  border-color: var(--accent);
+}
+
+.contact-form ::placeholder {
+  color: var(--muted);
+  opacity: 1;
+}
+
+.contact-form textarea {
+  resize: vertical;
+  min-height: 8rem;
+}
+
+.contact-error {
+  padding: 0.75rem 1rem;
+  font-size: 1rem;
+  border-left: 3px solid currentColor;
+  background: #ffe7e0;
+  color: #862b19;
+}
+
+.contact-status {
+  position: fixed;
+  right: 5vw;
+  bottom: 2rem;
+  z-index: 50;
+  width: min(24rem, 90vw);
+  background: var(--ink);
+  color: var(--paper);
+  padding: 1.25rem;
+  border-left: 4px solid var(--accent);
+}
+
+@media (max-width: 60rem) {
+  .contact-pair {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .contact-directory > div {
+    grid-template-columns: 1fr 2.5fr;
+  }
+
+  .contact-directory dd:last-child {
+    grid-column: 2;
+  }
+}
+
+@media (max-width: 48rem) {
+  .contact-invitation,
+  .contact-header,
+  .contact-compose {
+    grid-template-columns: 1fr;
+  }
+
+  .contact-compose header {
+    padding-right: 0;
+    padding-bottom: 1.5rem;
+  }
+
+  .contact-compose .contact-form {
+    border: 0;
+    padding-top: 0;
+    padding-left: 0;
+  }
+}
+
+@media (max-width: 38rem) {
+  .contact-directory > div {
+    display: block;
+  }
+
+  .contact-directory dd:first-of-type {
+    font-size: min(6.25vw, 1.75rem);
+    margin-block: 0.625rem;
+  }
+}

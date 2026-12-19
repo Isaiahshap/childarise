@@ -1,9 +1,7 @@
-"use client";
-
 import Image from "next/image";
 import Link from "next/link";
 import { PageHero } from "@/components/ui/PageHero";
-import { FadeIn, FadeInSection } from "@/components/ui/FadeIn";
+import "./services.css";
 
 const services = [
   {
@@ -17,6 +15,7 @@ const services = [
       "Crisis support coordination through established community resources",
     ],
     image: "/images/bethanyimages/IMG_0273.webp",
+    imageAspect: "1",
   },
   {
     title: "Mentorship & Life Skills",
@@ -41,6 +40,7 @@ const services = [
       "Scholarship and resource navigation assistance",
     ],
     image: "/images/bethanyimages/IMG_3643.webp",
+    imageAspect: "1",
   },
   {
     title: "Family Connection Services",
@@ -65,6 +65,7 @@ const services = [
       "Family-strengthening education and opportunities",
     ],
     image: "/images/bethanyimages/IMG_1078.webp",
+    imageAspect: "4 / 5",
   },
   {
     title: "Enrichment & Recreation",
@@ -87,11 +88,11 @@ export default function ServicesPage() {
         title="Our services"
         subtitle="Comprehensive, trauma-informed support for children and families — delivered with compassion, expertise, and a commitment to lasting impact."
         breadcrumbs={[
-          { label: 'Home', href: '/' },
-          { label: 'Services' },
+          { label: "Home", href: "/" },
+          { label: "Services" },
         ]}
       >
-        <div className="flex flex-col sm:flex-row sm:flex-wrap gap-3">
+        <div className="actions">
           <Link href="/contact" className="btn-primary">
             Request support
           </Link>
@@ -101,73 +102,64 @@ export default function ServicesPage() {
         </div>
       </PageHero>
 
-      <FadeInSection className="editorial-section bg-paper-alt section-divider">
-        <div className="section-container space-y-24 md:space-y-32">
-          {services.map((service, idx) => {
-            const isEven = idx % 2 === 0;
-            return (
-              <FadeIn
-                key={service.title}
-                delay={idx * 80}
-                className={`grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-start ${!isEven ? '' : ''}`}
-              >
-                <div className={`lg:col-span-5 ${isEven ? 'lg:order-1' : 'lg:col-start-8 lg:order-2'}`}>
-                  <div className="photo-wrap relative aspect-[4/3] bg-paper-deep">
-                    <Image
-                      src={service.image}
-                      alt={service.title}
-                      fill
-                      className="object-cover object-center"
-                      sizes="(max-width: 1024px) 100vw, 40vw"
-                    />
-                  </div>
-                </div>
-                <div className={`lg:col-span-6 ${isEven ? 'lg:col-start-7 lg:order-2' : 'lg:col-start-1 lg:order-1'}`}>
-                  <span className="section-label">{String(idx + 1).padStart(2, '0')}</span>
-                  <h2 className="mb-6">{service.title}</h2>
-                  <p className="prose-reading mb-8">{service.description}</p>
-                  <ul className="space-y-2 font-sans text-[0.9375rem] text-ink-muted">
-                    {service.features.map((feature) => (
-                      <li key={feature} className="pl-4 border-l border-border-light">
-                        {feature}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              </FadeIn>
-            );
-          })}
-        </div>
-      </FadeInSection>
+      {services.map((service, index) => {
+        const number = String(index + 1).padStart(2, "0");
+        const id = `service-${number}`;
+        return (
+          <section
+            key={service.title}
+            id={id}
+            className="section-container service-layout"
+            aria-labelledby={`${id}-title`}
+          >
+            <header>
+              <span className="section-label">{number}</span>
+              <h2 id={`${id}-title`}>{service.title}</h2>
+            </header>
+            <div className="service-photo" style={{ aspectRatio: service.imageAspect }}>
+              <Image
+                src={service.image}
+                alt={service.title}
+                fill
+                sizes="(max-width: 850px) 90vw, (max-width: 1480px) 44vw, 635px"
+              />
+            </div>
+            <div className="service-details">
+              <p className="prose-reading">{service.description}</p>
+              <ul>
+                {service.features.map((feature) => (
+                  <li key={feature}>{feature}</li>
+                ))}
+              </ul>
+            </div>
+          </section>
+        );
+      })}
 
-      <FadeInSection className="tone-accent section-divider">
-        <div className="section-container py-12 md:py-16">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-            <div className="lg:col-span-7">
-              <span className="section-label-light">Next steps</span>
-              <h2 className="text-paper mb-4 max-w-[22ch]">
-                Growing with care, accountability, and community
-              </h2>
-              <p className="text-white/85 text-base md:text-lg leading-relaxed max-w-xl">
-                Child Arise Tennessee expands programs as partnerships, funding, and infrastructure
-                allow — always with the goal of meaningful, sustainable support. If your family,
-                school, or organization needs help, we want to hear from you.
-              </p>
-            </div>
-            <div className="lg:col-span-5 flex flex-col sm:flex-row lg:flex-col gap-3">
-              <Link href="/contact" className="btn-primary-light text-center justify-center">
-                Request support
-              </Link>
-              <Link href="/get-involved" className="btn-ghost-light text-center justify-center">
-                Get involved
-              </Link>
-              <Link href="/donate" className="font-sans text-sm font-semibold text-white/70 hover:text-white transition-colors text-center py-2">
-                Support our programs →
-              </Link>
-            </div>
+      <section className="tone-accent editorial-section">
+        <div className="section-container cta-layout">
+          <div>
+            <span className="section-label">Next steps</span>
+            <h2>Growing with care, accountability, and community</h2>
+            <p>
+              Child Arise Tennessee expands programs as partnerships, funding, and infrastructure
+              allow — always with the goal of meaningful, sustainable support. If your family,
+              school, or organization needs help, we want to hear from you.
+            </p>
+          </div>
+          <div className="actions">
+            <Link href="/contact" className="btn-primary">
+              Request support
+            </Link>
+            <Link href="/get-involved" className="btn-ghost">
+              Get involved
+            </Link>
+            <Link href="/donate" className="text-link">
+              Support our programs →
+            </Link>
           </div>
         </div>
-      </FadeInSection>
+      </section>
     </article>
   );
 }
